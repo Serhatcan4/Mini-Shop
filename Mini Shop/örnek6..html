@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DMR Lüks Butik | Premium Koleksiyon</title>
+  
+  <!-- SEO & Meta -->
+  <meta name="description" content="DMR Lüks Butik - Premium giyim ve aksesuar koleksiyonları. Moda dünyasının en seçkin tasarımları.">
+  <meta name="keywords" content="lüks butik, lüks giyim, premium moda, DMR shop, oversize tişört, deri ceket">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+  
+  <!-- Bootstrap & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  
+  <style>
+    /* ================= CSS VARIABLES & RESET ================= */
+    :root {
+      --bg-dark: #0a0a0c;
+      --bg-surface: #121216;
+      --glass-bg: rgba(18, 18, 22, 0.65);
+      --glass-border: rgba(255, 255, 255, 0.05);
+      --gold-primary: #E5C158;
+      --gold-secondary: #F9DF9F;
+      --text-light: #F8F9FA;
+      --text-muted: #8E8E93;
+      --accent: #FF3366;
+      --accent-glow: rgba(255, 51, 102, 0.4);
+      --gold-glow: rgba(229, 193, 88, 0.2);
+    }
+    
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    html, body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 15% 50%, rgba(229, 193, 88, 0.03) 0%, transparent 50%),
+        radial-gradient(circle at 85% 30%, rgba(255, 51, 102, 0.03) 0%, transparent 50%);
+      color: var(--text-light);
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    
+    h1, h2, h3, .serif-font {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-dark); }
+    ::-webkit-scrollbar-thumb { background: #2a2a30; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold-primary); }
+
+    /* ================= PRELOADER ================= */
+    #preloader {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: var(--bg-dark); z-index: 99999;
+      display: flex; justify-content: center; align-items: center;
+      transition: opacity 0.6s ease;
+    }
+    .spinner {
+      width: 50px; height: 50px;
+      border: 3px solid rgba(255,255,255,0.1);
+      border-radius: 50%;
+      border-top-color: var(--gold-primary);
+      animation: spin 1s ease-in-out infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.4s ease;
+    }
+    .navbar.scrolled { padding-top: 10px; padding-bottom: 10px; background: rgba(10, 10, 12, 0.85); }
+    .navbar-brand {
+      font-size: 1.8rem; font-weight: 700; letter-spacing: 2px;
+      background: linear-gradient(90deg, var(--gold-secondary), var(--gold-primary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .nav-link { color: var(--text-light)!important; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px; font-weight: 500; transition: color 0.3s; }
+    .nav-link:hover { color: var(--gold-primary)!important; }
+    
+    .cart-btn-wrapper { position: relative; }
+    .btn-cart-nav {
+      background: transparent; border: 1px solid var(--glass-border);
+      color: var(--text-light); border-radius: 50%; 
+      width: 45px; height: 45px; display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s;
+    }
+    .btn-cart-nav:hover { border-color: var(--gold-primary); color: var(--gold-primary); transform: scale(1.05); }
+    .cart-badge {
+      position: absolute; top: -5px; right: -5px;
+      background: var(--accent); color: #fff; font-size: 0.7rem; font-weight: bold;
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 10px var(--accent-glow);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative; padding: 160px 0 100px;
+      display: flex; align-items: center; min-height: 90vh;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+      background: url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop') center/cover no-repeat;
+      opacity: 0.15; z-index: -1;
+      filter: grayscale(80%) contrast(120%);
+    }
+    .hero-content { position: relative; z-index: 1; }
+    .hero-tag {
+      display: inline-block; padding: 6px 16px; border-radius: 30px;
+      background: rgba(229, 193, 88, 0.1); border: 1px solid rgba(229, 193, 88, 0.3);
+      color: var(--gold-primary); font-size: 0.8rem; font-weight: 600; letter-spacing: 2px;
+      margin-bottom: 1.5rem; text-transform: uppercase;
+    }
+    .hero-title {
+      font-size: 4.5rem; font-weight: 700; line-height: 1.1; margin-bottom: 1.5rem;
+      text-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .hero-title span { color: var(--gold-primary); font-style: italic; font-weight: 500; }
+    .hero-text { font-size: 1.1rem; color: var(--text-muted); max-width: 500px; margin-bottom: 2.5rem; line-height: 1.8; }
+    
+    .btn-gold {
+      background: linear-gradient(135deg, var(--gold-primary), #B8860B);
+      color: #000; padding: 15px 35px; border-radius: 8px;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 1px; border: none;
+      transition: all 0.4s ease; box-shadow: 0 10px 20px var(--gold-glow);
+    }
+    .btn-gold:hover {
+      transform: translateY(-5px); box-shadow: 0 15px 30px var(--gold-glow); color: #000;
+    }
+    .btn-outline-glass {
+      background: var(--glass-bg); border: 1px solid var(--glass-border);
+      color: var(--text-light); padding: 15px 35px; border-radius: 8px;
+      font-weight: 500; backdrop-filter: blur(5px);
+      transition: all 0.4s ease;
+    }
+    .btn-outline-glass:hover {
+      background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); color: #fff;
+    }
+
+    /* ================= FLOATING WIDGETS ================= */
+    .floating-card {
+      position: absolute; right: 5%; top: 50%; transform: translateY(-50%);
+      background: var(--glass-bg); backdrop-filter: blur(15px);
+      border: 1px solid var(--glass-border); padding: 20px; border-radius: 16px;
+      width: 280px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      animation: float 6s ease-in-out infinite;
+    }
+    .floating-card img { width: 100%; border-radius: 10px; margin-bottom: 15px; }
+    @keyframes float {
+      0% { transform: translateY(-50%) calc(0px); }
+      50% { transform: translateY(-50%) translateY(-15px); }
+      100% { transform: translateY(-50%) calc(0px); }
+    }
+
+    /* ================= FEATURES ================= */
+    .features-section { padding: 40px 0; border-top: 1px solid var(--glass-border); border-bottom: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); }
+    .feature-box { display: flex; align-items: center; gap: 15px; }
+    .feature-icon {
+      font-size: 2rem; color: var(--gold-primary);
+      text-shadow: 0 0 15px var(--gold-glow);
+    }
+    .feature-title { font-weight: 600; font-size: 1rem; margin-bottom: 2px; }
+    .feature-desc { font-size: 0.85rem; color: var(--text-muted); margin: 0; }
+
+    /* ================= PRODUCTS LAYOUT ================= */
+    .shop-section { padding: 100px 0; }
+    .section-title { font-size: 2.5rem; text-align: center; margin-bottom: 4rem; }
+    .section-title span { color: var(--gold-primary); }
+
+    .filter-sidebar {
+      background: var(--bg-surface); padding: 30px; border-radius: 16px;
+      position: sticky; top: 100px; border: 1px solid var(--glass-border);
+    }
+    .filter-sidebar h5 { font-weight: 600; margin-bottom: 20px; font-family: 'Playfair Display', serif; font-size: 1.4rem; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;}
+    .form-check-label { color: var(--text-muted); cursor: pointer; transition: color 0.3s; }
+    .form-check-input:checked + .form-check-label { color: var(--gold-primary); font-weight: 500;}
+    .form-check-input { background-color: transparent; border-color: #444; }
+    .form-check-input:checked { background-color: var(--gold-primary); border-color: var(--gold-primary); }
+
+    /* ================= PRODUCT CARD ================= */
+    .product-card {
+      background: var(--bg-surface); border: 1px solid var(--glass-border);
+      border-radius: 16px; overflow: hidden; position: relative;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      height: 100%; display: flex; flex-direction: column;
+    }
+    .product-card:hover { transform: translateY(-10px); border-color: rgba(229, 193, 88, 0.3); box-shadow: 0 20px 40px rgba(0,0,0,0.6); }
+    
+    .product-img-wrapper { position: relative; height: 320px; overflow: hidden; background: #1a1a20; }
+    .product-img-wrapper img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.8s ease; }
+    .product-card:hover .product-img-wrapper img { transform: scale(1.1); }
+    
+    .product-actions {
+      position: absolute; top: 15px; right: 15px;
+      display: flex; flex-direction: column; gap: 10px;
+      transform: translateX(50px); opacity: 0; transition: all 0.3s ease;
+    }
+    .product-card:hover .product-actions { transform: translateX(0); opacity: 1; }
+    .btn-action {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: var(--glass-bg); backdrop-filter: blur(4px);
+      border: 1px solid var(--glass-border); color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s; cursor: pointer;
+    }
+    .btn-action:hover { background: var(--gold-primary); color: #000; }
+
+    .product-info { padding: 20px; flex-grow: 1; display: flex; flex-direction: column; }
+    .product-category { font-size: 0.75rem; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+    .product-name { font-size: 1.15rem; font-weight: 500; margin-bottom: 10px; color: var(--text-light); }
+    .product-meta { display: flex; justify-content: space-between; align-items: flex-end; margin-top: auto; }
+    .product-price { font-size: 1.3rem; font-weight: 700; color: #fff; }
+    
+    .qty-wrapper { display: flex; align-items: center; background: rgba(0,0,0,0.3); border-radius: 6px; padding: 2px; border: 1px solid var(--glass-border); }
+    .qty-btn { background: transparent; border: none; color: #fff; width: 25px; cursor: pointer; }
+    .qty-input { width: 35px; text-align: center; background: transparent; border: none; color: #fff; font-size: 0.9rem; }
+    .qty-input:focus { outline: none; }
+    
+    .btn-add-cart {
+      width: 100%; margin-top: 15px; padding: 12px;
+      background: transparent; border: 1px solid var(--glass-border);
+      color: #fff; font-weight: 600; border-radius: 8px;
+      transition: all 0.3s; text-transform: uppercase; font-size: 0.85rem; letter-spacing: 1px;
+    }
+    .btn-add-cart:hover { background: var(--text-light); color: #000; }
+
+    /* Special style for Scarf */
+    .scarf-card .product-img-wrapper::after {
+      content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.4);
+    }
+    .scarf-badge {
+      position: absolute; top: 15px; left: 15px;
+      background: rgba(255, 51, 102, 0.9); color: #fff;
+      padding: 5px 12px; border-radius: 4px; font-size: 0.75rem; font-weight: bold;
+      z-index: 2; box-shadow: 0 5px 15px rgba(255,0,0,0.3);
+    }
+
+    /* ================= SHOPPING CART SIDEBAR ================= */
+    .cart-overlay {
+      position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6); backdrop-filter: blur(3px);
+      z-index: 1040; opacity: 0; visibility: hidden; transition: all 0.3s;
+    }
+    .cart-overlay.active { opacity: 1; visibility: visible; }
+    
+    .cart-sidebar {
+      position: fixed; top: 0; right: -450px; width: 400px; max-width: 100%; height: 100%;
+      background: var(--bg-surface); z-index: 1050;
+      box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+      transition: right 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+      display: flex; flex-direction: column; border-left: 1px solid var(--glass-border);
+    }
+    .cart-sidebar.active { right: 0; }
+    
+    .cart-header { padding: 25px; border-bottom: 1px solid var(--glass-border); display: flex; justify-content: space-between; align-items: center; }
+    .cart-header h4 { margin: 0; font-family: 'Playfair Display', serif; font-size: 1.5rem; }
+    .btn-close-cart { background: transparent; border: none; color: var(--text-muted); font-size: 1.5rem; transition: color 0.3s; }
+    .btn-close-cart:hover { color: #fff; transform: rotate(90deg); }
+    
+    .cart-body { padding: 25px; flex-grow: 1; overflow-y: auto; }
+    .cart-item { display: flex; gap: 15px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .cart-item-img { width: 80px; height: 80px; object-fit: cover; border-radius: 8px; }
+    .cart-item-info { flex-grow: 1; }
+    .cart-item-title { font-weight: 500; font-size: 1rem; margin-bottom: 5px; }
+    .cart-item-price { color: var(--gold-primary); font-weight: 600; }
+    .btn-remove { background: transparent; border: none; color: var(--accent); font-size: 0.8rem; margin-top: 5px; transition: opacity 0.3s; }
+    .btn-remove:hover { opacity: 0.7; text-decoration: underline; }
+    
+    .cart-footer { padding: 25px; border-top: 1px solid var(--glass-border); background: #0e0e11; }
+    .cart-total-row { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 600; margin-bottom: 20px; }
+    
+    /* ================= TOAST NOTIFICATION ================= */
+    .toast-container { position: fixed; bottom: 30px; right: 30px; z-index: 1060; }
+    .custom-toast {
+      background: var(--bg-surface); border: 1px solid var(--gold-primary);
+      color: #fff; padding: 15px 25px; border-radius: 8px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      transform: translateY(100px); opacity: 0; transition: all 0.4s ease;
+      display: flex; align-items: center; gap: 15px;
+    }
+    .custom-toast.show { transform: translateY(0); opacity: 1; }
+    .toast-icon { color: var(--gold-primary); font-size: 1.5rem; }
+
+    /* ================= FOOTER ================= */
+    .footer { background: #050505; padding: 80px 0 30px; border-top: 1px solid var(--glass-border); margin-top: 60px; }
+    .footer-brand {
+      font-size: 2rem; font-family: 'Playfair Display', serif;
+      background: linear-gradient(90deg, var(--gold-secondary), var(--gold-primary));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 20px; display: inline-block;
+    }
+    .footer-text { color: var(--text-muted); font-size: 0.9rem; line-height: 1.8; margin-bottom: 25px; }
+    .social-links a {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(255,255,255,0.05); color: #fff; margin-right: 10px;
+      transition: all 0.3s;
+    }
+    .social-links a:hover { background: var(--gold-primary); color: #000; transform: translateY(-3px); }
+    .footer h5 { color: #fff; font-weight: 600; margin-bottom: 25px; letter-spacing: 1px; }
+    .footer-links { list-style: none; padding: 0; }
+    .footer-links li { margin-bottom: 15px; }
+    .footer-links a { color: var(--text-muted); text-decoration: none; transition: color 0.3s; }
+    .footer-links a:hover { color: var(--gold-primary); padding-left: 5px; }
+    
+    /* Reveal Animation Class */
+    .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s ease-out; }
+    .reveal.active { opacity: 1; transform: translateY(0); }
+    
+    @media (max-width: 991px) {
+      .hero-title { font-size: 3rem; }
+      .floating-card { display: none; }
+      .filter-sidebar { position: static; margin-bottom: 30px; }
+    }
+    @media (max-width: 576px) {
+      .hero-title { font-size: 2.2rem; }
+      .hero { padding: 120px 0 60px; }
+      .cart-sidebar { width: 100%; right: -100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Preloader -->
+  <div id="preloader">
+    <div class="spinner"></div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="navbar">
+    <div class="container">
+      <a class="navbar-brand" href="#">DMR</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="filter: invert(1);">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-link-item"><a class="nav-link px-3" href="#">Ana Sayfa</a></li>
+          <li class="nav-link-item"><a class="nav-link px-3" href="#shop">Koleksiyon</a></li>
+          <li class="nav-link-item"><a class="nav-link px-3" href="#about">Hakkımızda</a></li>
+          <li class="nav-link-item"><a class="nav-link px-3" href="#contact">İletişim</a></li>
+        </ul>
+        
+        <div class="d-flex align-items-center gap-3">
+          <a href="#" class="text-light" style="font-size: 1.2rem;"><i class="bi bi-search"></i></a>
+          <a href="#" class="text-light" style="font-size: 1.2rem;"><i class="bi bi-person"></i></a>
+          <div class="cart-btn-wrapper">
+            <button class="btn-cart-nav" id="cartToggleBtn">
+              <i class="bi bi-bag"></i>
+            </button>
+            <span class="cart-badge" id="cartCount">0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-7 hero-content reveal">
+          <div class="hero-tag">Yeni Sezon - 2026</div>
+          <h1 class="hero-title">Tarzınızı <span>Premium</span> Dokunuşla Yükseltin.</h1>
+          <p class="hero-text">Dünyaca ünlü tasarımcıların en seçkin parçaları, şıklığınızı bir üst seviyeye taşımak için özenle seçildi. Sınırları aşan moda anlayışını keşfedin.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="#shop" class="btn btn-gold">Alışverişe Başla</a>
+            <a href="#about" class="btn btn-outline-glass">Koleksiyonu İncele</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+
+  </section>
+
+  <!-- Info Strip -->
+  <section class="features-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-md-3 col-sm-6">
+          <div class="feature-box reveal">
+            <i class="bi bi-box-seam feature-icon"></i>
+            <div>
+              <div class="feature-title">Ücretsiz Kargo</div>
+              <p class="feature-desc">Tüm dünyada 1000₺ üzerine</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="feature-box reveal" style="transition-delay: 0.1s;">
+            <i class="bi bi-shield-check feature-icon"></i>
+            <div>
+              <div class="feature-title">%100 Orijinal</div>
+              <p class="feature-desc">Doğrulanmış tasarımcı ürünleri</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="feature-box reveal" style="transition-delay: 0.2s;">
+            <i class="bi bi-arrow-return-left feature-icon"></i>
+            <div>
+              <div class="feature-title">Kolay İade</div>
+              <p class="feature-desc">30 gün içerisinde koşulsuz</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3 col-sm-6">
+          <div class="feature-box reveal" style="transition-delay: 0.3s;">
+            <i class="bi bi-headset feature-icon"></i>
+            <div>
+              <div class="feature-title">7/24 Destek</div>
+              <p class="feature-desc">Özel müşteri temsilcisi</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Shop Section -->
+  <section class="shop-section" id="shop">
+    <div class="container">
+      <h2 class="section-title serif-font reveal">Exclusive <span>Parçalar</span></h2>
+      
+      <div class="row g-5">
+        <!-- Sidebar Filters -->
+        <aside class="col-lg-3 reveal" style="transition-delay: 0.2s;">
+          <div class="filter-sidebar">
+            <h5>Kategoriler</h5>
+            <div id="categoryFilters" class="mb-4">
+              <!-- JS ile dolacak -->
+            </div>
+            
+            <h5 class="mt-4">Fiyat Aralığı</h5>
+            <input type="range" class="form-range" style="accent-color: var(--gold-primary);" id="priceRange" min="0" max="2000" value="2000">
+            <div class="d-flex justify-content-between text-muted small mt-2">
+              <span>₺0</span>
+              <span id="priceLabel">₺2000</span>
+            </div>
+            
+            <div class="d-grid gap-2 mt-4">
+              <button id="applyFilters" class="btn btn-outline-light btn-sm text-uppercase">Uygula</button>
+              <button id="clearFilters" class="btn btn-link text-muted btn-sm text-uppercase text-decoration-none">Temizle</button>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Product Grid -->
+        <main class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-4 pb-2 border-bottom border-secondary reveal">
+            <p class="mb-0 text-muted">Gösteriliyor: <span id="resultCount" class="text-white">0</span> ürün</p>
+            <select class="form-select w-auto bg-transparent text-light border-secondary" id="sortSelect">
+              <option value="default" class="text-dark">Önerilen Sıralama</option>
+              <option value="price-asc" class="text-dark">Fiyat: Düşükten Yükseğe</option>
+              <option value="price-desc" class="text-dark">Fiyat: Yüksekten Düşüğe</option>
+            </select>
+          </div>
+          
+          <div id="productsRow" class="row g-4">
+            <!-- JS ile dolacak -->
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer" id="contact">
+    <div class="container">
+      <div class="row g-5">
+        <div class="col-lg-4">
+          <a href="#" class="footer-brand">Serhat Demir</a>
+          <p class="footer-text">DMR Lüks Butik, zarafeti ve modern tasarımları ulaşılabilir kılan premier bir alışveriş destinasyonudur.</p>
+          <ul class="list-unstyled mb-0" style="color: var(--text-muted); font-size: 1.05rem;">
+            <li class="mb-3 d-flex align-items-center">
+              <i class="bi bi-telephone-fill" style="color: var(--gold-primary); font-size: 1.2rem; margin-right: 10px;"></i> 
+              <a href="tel:05510551761" style="color: inherit; text-decoration: none;">05510551761</a>
+            </li>
+            <li class="d-flex align-items-center">
+              <i class="bi bi-envelope-fill" style="color: var(--gold-primary); font-size: 1.2rem; margin-right: 10px;"></i> 
+              <a href="mailto:sdbcth@gmail.com" style="color: inherit; text-decoration: none;">sdbcth@gmail.com</a>
+            </li>
+          </ul>
+        </div>
+        <div class="col-lg-2 offset-lg-1 col-md-4">
+          <h5>Keşfet</h5>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showCustomToast(event, 'Yeni Gelenler', 'Yeni sezon envanter sayımı yapılmaktadır.', 'bi-box-seam')">Yeni Gelenler</a></li>
+            <li><a href="#" onclick="showCustomToast(event, 'Çok Satanlar', 'İstatistikler güncelleniyor.', 'bi-bar-chart')">Çok Satanlar</a></li>
+            <li><a href="#" onclick="showCustomToast(event, 'Koleksiyonlar', 'Kış koleksiyonumuz yakında burada!', 'bi-stars')">Koleksiyonlar</a></li>
+            <li><a href="#" onclick="showCustomToast(event, 'İndirimler', 'Şu an aktif bir indirim bulunmamaktadır.', 'bi-tags')">İndirimler</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-4">
+          <h5>Yardım</h5>
+          <ul class="footer-links">
+            <li><a href="#" onclick="showCustomToast(event, 'S.S.S', 'Sıkça sorulan sorulara yakında bağlanacaksınız.', 'bi-question-circle')">S.S.S</a></li>
+            <li><a href="#" onclick="showCustomToast(event, 'Kargo & Teslimat', 'Anlaşmalı kargo firmaları sistemi güncelleniyor.', 'bi-truck')">Kargo & Teslimat</a></li>
+            <li><a href="#" onclick="showCustomToast(event, 'İade & Değişim', 'İade işlemleri şu an askıya alınmıştır.', 'bi-arrow-repeat')">İade & Değişim</a></li>
+            <li><a href="#" onclick="showCustomToast(event, 'Beden Rehberi', 'Bütün kalıplarımız standart premium oversize\'dır.', 'bi-rulers')">Beden Rehberi</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3 col-md-4">
+          <h5>Bültene Kayıt Ol</h5>
+          <p class="text-muted small mb-3">Yeni koleksiyonlardan ve özel tekliflerden ilk siz haberdar olun.</p>
+          <div class="input-group mb-3 custom-input-group">
+            <input type="text" class="form-control bg-transparent text-light border-secondary" placeholder="E-posta adresiniz" style="border-right: none;">
+            <button class="btn btn-outline-secondary" type="button" style="border-left: none; color: var(--gold-primary); border-color: inherit;"><i class="bi bi-arrow-right"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-5 pt-4 border-top border-secondary text-center">
+        <div class="col-12 text-muted small">
+          &copy; 2026 DMR Lüks Butik. Tüm hakları saklıdır.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Shopping Cart Sidebar -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h4>Alışveriş Çantası</h4>
+      <button class="btn-close-cart" id="closeCartBtn"><i class="bi bi-x-lg"></i></button>
+    </div>
+    <div class="cart-body" id="cartItems">
+      <!-- JS ile Dolacak -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Ara Toplam</span>
+        <span id="cartTotal" style="color: var(--gold-primary);">₺0</span>
+      </div>
+      <p class="text-muted small mb-3">Kargo ve vergiler ödeme adımında hesaplanacaktır.</p>
+      <button class="btn btn-gold w-100 py-3" id="checkoutBtn">Güvenli Ödeme Yap</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container">
+    <div class="custom-toast" id="cartToast">
+      <i class="bi bi-check-circle-fill toast-icon" id="toastIcon"></i>
+      <div>
+        <h6 class="mb-0" id="toastTitle">Başarılı!</h6>
+        <small class="text-light opacity-75" id="toastMessage">Ürün sepete eklendi.</small>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    // --- Data ---
+    // Resim yolları eski html'de klasör içindeydi, premium fotoğraflarla değiştirdim ama eski isimleri mapleyebiliriz.
+    // Lüks bir site için unsplash görselleri koyalım ki tam profesyonel görünsün.
+    const products = [
+      { id: 101, title: 'Premium Basic Beyaz Tişört', category: 'Tişört', price: 899, stock: 20, img: 'resimler/beyaz tişört.jpg' },
+      { id: 102, title: 'Signature Oversize Siyah Tişört', category: 'Tişört', price: 950, stock: 8, img: 'resimler/oversize siyah tişört.webp' },
+      { id: 201, title: 'Milano Slim Fit Jean', category: 'Pantolon', price: 1450, stock: 10, img: 'resimler/slim fit jean.jpg' },
+      { id: 202, title: 'İtalyan Kesim Keten Pantolon', category: 'Pantolon', price: 1800, stock: 3, img: 'resimler/keten pantolon.jpeg' },
+      { id: 301, title: 'Royal Oxford Gömlek', category: 'Gömlek', price: 1250, stock: 7, img: 'resimler/oxford gömlek.jpeg' },
+      { id: 401, title: 'Parisian Hakiki Deri Ceket', category: 'Mont', price: 4500, stock: 2, img: 'resimler/deri ceket.jpeg' },
+      { id: 501, title: 'Özel Seri Kokulu Atkı', category: 'Atkı', price: null, stock: 0, img: 'resimler/kokulu atkı.jpg', isSpecial: true }
+    ];
+
+    let cart = [];
+
+    // --- Preloader & Scroll Events ---
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        preloader.style.opacity = '0';
+        setTimeout(() => preloader.style.display = 'none', 600);
+      }, 800);
+    });
+
+    window.addEventListener('scroll', () => {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Intersection Observer for Reveal Animations
+    const revealElements = document.querySelectorAll('.reveal');
+    const revealOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+    const revealObserver = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      });
+    }, revealOptions);
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // --- Render Logic ---
+    function renderCategories() {
+      const cats = [...new Set(products.map(p => p.category))];
+      const container = document.getElementById('categoryFilters');
+      container.innerHTML = cats.map(c => `
+        <div class="form-check mb-2">
+          <input class="form-check-input filter-checkbox" type="checkbox" value="${c}" id="cat-${c}">
+          <label class="form-check-label" for="cat-${c}">${c}</label>
+        </div>
+      `).join('');
+    }
+
+    function renderProducts(list) {
+      const row = document.getElementById('productsRow');
+      document.getElementById('resultCount').textContent = list.length;
+      
+      if(list.length === 0) {
+        row.innerHTML = `<div class="col-12 text-center py-5"><h5 class="text-muted">Arama kriterlerine uygun ürün bulunamadı.</h5></div>`;
+        return;
+      }
+
+      row.innerHTML = list.map((p, index) => {
+        const delay = (index % 3) * 0.1;
+        
+        if (p.isSpecial) {
+          return `
+          <div class="col-md-6 col-lg-4 reveal active" style="transition-delay: ${delay}s">
+            <div class="product-card scarf-card">
+              <div class="scarf-badge"><i class="bi bi-lock-fill"></i> SAtın Alınamaz</div>
+              <div class="product-img-wrapper">
+                <img src="${p.img}" alt="${p.title}">
+              </div>
+              <div class="product-info">
+                <div class="product-category">${p.category}</div>
+                <h3 class="product-name">${p.title}</h3>
+                <div class="product-meta mt-2">
+                  <p class="text-muted fst-italic mb-0" style="font-size:0.85rem">Paha biçilemez - Teklif edilemez</p>
+                </div>
+              </div>
+            </div>
+          </div>`;
+        }
+
+        return `
+        <div class="col-md-6 col-lg-4 reveal active" style="transition-delay: ${delay}s">
+          <div class="product-card">
+            <div class="product-img-wrapper">
+              <img src="${p.img}" alt="${p.title}">
+              <div class="product-actions">
+                <button class="btn-action" title="Favorilere Ekle"><i class="bi bi-heart"></i></button>
+                <button class="btn-action" title="Hızlı Görünüm"><i class="bi bi-eye"></i></button>
+              </div>
+            </div>
+            <div class="product-info">
+              <div class="product-category">${p.category}</div>
+              <h3 class="product-name">${p.title}</h3>
+              
+              <div class="product-meta">
+                <div class="product-price">₺${p.price.toLocaleString('tr-TR')}</div>
+                <div class="qty-wrapper">
+                  <button class="qty-btn" onclick="this.nextElementSibling.stepDown()">-</button>
+                  <input type="number" class="qty-input" id="qty-${p.id}" value="1" min="1" max="${p.stock}">
+                  <button class="qty-btn" onclick="this.nextElementSibling.stepUp()">+</button>
+                </div>
+              </div>
+              
+              <button class="btn-add-cart" onclick="addToCart(${p.id})">
+                Sepete Ekle
+              </button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    // --- Filters & Sorting ---
+    const priceRange = document.getElementById('priceRange');
+    const priceLabel = document.getElementById('priceLabel');
+    
+    priceRange.addEventListener('input', (e) => {
+      priceLabel.textContent = `₺${e.target.value}`;
+    });
+
+    function getFilteredProducts() {
+      const selectedCats = [...document.querySelectorAll('.filter-checkbox:checked')].map(cb => cb.value);
+      const maxPrice = parseInt(priceRange.value);
+      const sortValue = document.getElementById('sortSelect').value;
+
+      let filtered = products.filter(p => {
+        if (p.isSpecial && maxPrice >= 0) { // For the scarf, show it if categories match, ignore price filter because price is null
+           const catMatch = selectedCats.length === 0 || selectedCats.includes(p.category);
+           return catMatch;
+        }
+
+        const catMatch = selectedCats.length === 0 || selectedCats.includes(p.category);
+        const priceMatch = p.price <= maxPrice;
+        return catMatch && priceMatch;
+      });
+
+      if (sortValue === 'price-asc') {
+        filtered.sort((a, b) => (a.price || Infinity) - (b.price || Infinity));
+      } else if (sortValue === 'price-desc') {
+        filtered.sort((a, b) => (b.price || 0) - (a.price || 0));
+      }
+
+      return filtered;
+    }
+
+    document.getElementById('applyFilters').addEventListener('click', () => {
+      renderProducts(getFilteredProducts());
+    });
+
+    document.getElementById('clearFilters').addEventListener('click', () => {
+      document.querySelectorAll('.filter-checkbox').forEach(cb => cb.checked = false);
+      priceRange.value = 2000;
+      priceLabel.textContent = '₺2000';
+      document.getElementById('sortSelect').value = 'default';
+      renderProducts(products);
+    });
+
+    document.getElementById('sortSelect').addEventListener('change', () => {
+      renderProducts(getFilteredProducts());
+    });
+
+    // --- Cart System ---
+    function addToCart(id) {
+      const product = products.find(p => p.id === id);
+      const qty = parseInt(document.getElementById(`qty-${id}`).value) || 1;
+      
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        if (existing.qty + qty > product.stock) {
+          alert(`Maksimum ${product.stock} adet ekleyebilirsiniz.`);
+          return;
+        }
+        existing.qty += qty;
+      } else {
+        cart.push({ ...product, qty });
+      }
+      
+      updateCartUI();
+      showToast();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById('cartCount');
+      const itemsEl = document.getElementById('cartItems');
+      const totalEl = document.getElementById('cartTotal');
+      
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      countEl.textContent = totalItems;
+      countEl.style.transform = "scale(1.2)";
+      setTimeout(()=> countEl.style.transform = "scale(1)", 200);
+
+      if (cart.length === 0) {
+        itemsEl.innerHTML = `
+          <div class="text-center text-muted mt-5" style="opacity:0.5">
+            <i class="bi bi-bag-x" style="font-size:3rem"></i>
+            <p class="mt-3">Sepetiniz şu an boş.</p>
+          </div>`;
+        totalEl.textContent = '₺0';
+        return;
+      }
+
+      let totalAmount = 0;
+      itemsEl.innerHTML = cart.map(item => {
+        totalAmount += item.price * item.qty;
+        return `
+        <div class="cart-item">
+          <img src="${item.img}" class="cart-item-img" alt="${item.title}">
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.title}</div>
+            <div class="text-muted small mb-1">Adet: ${item.qty}</div>
+            <div class="cart-item-price">₺${(item.price * item.qty).toLocaleString('tr-TR')}</div>
+            <button class="btn-remove" onclick="removeFromCart(${item.id})">Kaldır</button>
+          </div>
+        </div>`;
+      }).join('');
+
+      totalEl.textContent = `₺${totalAmount.toLocaleString('tr-TR')}`;
+    }
+
+    // Cart Sidebar Toggle
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    
+    function toggleCart() {
+      cartSidebar.classList.toggle('active');
+      cartOverlay.classList.toggle('active');
+      if(cartSidebar.classList.contains('active')) {
+        document.body.style.overflow = 'hidden';
+      } else {
+        document.body.style.overflow = '';
+      }
+    }
+
+    document.getElementById('cartToggleBtn').addEventListener('click', toggleCart);
+    document.getElementById('closeCartBtn').addEventListener('click', toggleCart);
+    cartOverlay.addEventListener('click', toggleCart);
+
+    document.getElementById('checkoutBtn').addEventListener('click', () => {
+      if(cart.length === 0) {
+        alert("Sepetiniz boş. Lütfen ürün ekleyin.");
+        return;
+      }
+      alert("Güvenli ödeme sayfasına yönlendiriliyorsunuz... Şaka şaka, proje bu kadar! :)");
+      cart = [];
+      updateCartUI();
+      toggleCart();
+    });
+
+    // Toast
+    function showToast() {
+      document.getElementById('toastIcon').className = 'bi bi-check-circle-fill toast-icon';
+      document.getElementById('toastTitle').textContent = 'Başarılı!';
+      document.getElementById('toastMessage').textContent = 'Ürün sepete eklendi.';
+      const toast = document.getElementById('cartToast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    function showCustomToast(e, title, message, icon) {
+      if(e) e.preventDefault();
+      document.getElementById('toastIcon').className = 'bi ' + icon + ' toast-icon';
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastMessage').textContent = message;
+      const toast = document.getElementById('cartToast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // Init
+    renderCategories();
+    renderProducts(products);
+    updateCartUI();
+
+  </script>
+</body>
+</html>
